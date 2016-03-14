@@ -1,6 +1,5 @@
 Form exmple 1
 
-<?php
 	$username = new Form_Element_Text('username');
 	$username  ->setAttribute('meta-data', 'required')
 		   ->setLabel( 'Name LB' )
