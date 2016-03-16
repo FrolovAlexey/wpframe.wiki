@@ -1,0 +1,107 @@
+Class **Image_View** for printing image/picture
+Use:
+
+***
+**initialisation**
+
+$img = new Image_View( $image, $arguments, $responsive, $size);
+
+  $image      - **int/array** image id or image array (ACF plugin) (req);
+  $arguments  - **array**  with custom image attributes, for ex: array('class'=>'img_class');
+  $responsive - **true/false** print or not image width/height attributes (def: false);
+  $size       - **string** image size (def: 'full');
+
+
+***
+**print img**
+
+echo $img->get_image_html($size, $args, $response);
+
+  $size       = **string** custom image size (def: initialisation size);
+  $args       = **array** custom image attributes(def: initialisation arguments);
+  $responsive = **true/false** print or not image width/height attributes (def: initialisation state);
+
+***
+**print picture**
+
+echo $img->get_image_html($size, $args, $response);
+
+  $size       = **array** picture responsive sizes 
+    def:  array(
+		array(
+			'size' => 'full',
+			'size2x' => 'full',
+			'media' => '(max-width: 767px)',
+		),
+		array(
+			'size' => 'full',
+			'size2x' => 'full',
+			'media' => '',
+		),
+	),);
+    size   - **string** normal image size;
+    size2x - **string** large image size;
+    media  - **string** 'media' view attribute;
+
+***
+**check for error on initialisation**
+
+$img->is_error()
+
+  $img = new Image_View( $image );
+  if (!$img->is_error()){
+  echo $img->get_image_html($size, $args, $response);
+  }
+
+
+***
+**get image object**
+
+$img->get_image_obj()
+  
+  $img_obj = $img->get_image_obj();
+
+
+***
+**set new size**
+
+$img->setSize($size);
+
+  $size - **string** image size (req);
+
+
+***
+**set new responsive state**
+
+$img->setResponsive($responsive );
+
+  $responsive - **true/false** print or not image width/height attributes;
+
+***
+**set new arguments**
+
+$img->setArguments($arguments);
+
+  $arguments - **array** custom image attributes (ex : $img->setArguments(array('class'=>'full-width','data-id'=>'17')));
+
+
+
+***
+**Some exemples:**
+
+
+**ACF plugin integrated** for image field type
+
+  function acf_load_image_value( $value,$id,$args ) {
+      if (class_exists('Image_View') && $args['return_format'] != 'url' ) {
+          $size = !empty($args['preview_size']) ? $args['preview_size'] : 'full';
+          return new Image_View($value,array(),false,$size);
+      } elseif(class_exists('Image_View')){
+          $id_img = get_attachment_id_by_src($value);
+          return new Image_View($id_img,array(),false,$size);
+      }  else{
+          return $value;
+      }
+  }
+  add_filter('acf/format_value/type=image', 'acf_load_image_value',99,3);
+***
