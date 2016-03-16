@@ -7,10 +7,15 @@ Use:
 
 $img = new Image_View( $image, $arguments, $responsive, $size);
 
-  $image      - **int/array** image id or image array (ACF plugin) (req);
-  $arguments  - **array**  with custom image attributes, for ex: array('class'=>'img_class');
-  $responsive - **true/false** print or not image width/height attributes (def: false);
-  $size       - **string** image size (def: 'full');
+ $image      - **int/array** image id or image array (ACF plugin) (req);
+ $arguments  - **array**  with custom image attributes, for ex: array('class'=>'img_class');
+ $responsive - **true/false** print or not image width/height attributes (def: false);
+ $size       - **string** image size (def: 'full');
+
+ $args = array(
+    'class'=> 'full-width',
+ );
+ $img = new Image_View(get_post_thumbnail_id(), $args, true, 'full');
 
 
 ***
