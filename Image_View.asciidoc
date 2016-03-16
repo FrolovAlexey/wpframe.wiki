@@ -2,7 +2,7 @@ Class **Image_View** for printing image/picture
 Use:
 
 ***
-**initialisation**
+**Initialisation**
 
 $img = new Image_View( $image, $arguments, $responsive, $size);
 
@@ -13,7 +13,7 @@ $img = new Image_View( $image, $arguments, $responsive, $size);
 
 
 ***
-**print img**
+**Print img**
 
 echo $img->get_image_html($size, $args, $response);
 
@@ -22,7 +22,7 @@ echo $img->get_image_html($size, $args, $response);
   $responsive = **true/false** print or not image width/height attributes (def: initialisation state);
 
 ***
-**print picture**
+**Print picture**
 
 echo $img->get_image_html($size, $args, $response);
 
@@ -44,7 +44,7 @@ echo $img->get_image_html($size, $args, $response);
     media  - **string** 'media' view attribute;
 
 ***
-**check for error on initialisation**
+**Check for error on initialisation**
 
 $img->is_error()
 
@@ -55,7 +55,7 @@ $img->is_error()
 
 
 ***
-**get image object**
+**Get image object**
 
 $img->get_image_obj()
   
@@ -63,7 +63,7 @@ $img->get_image_obj()
 
 
 ***
-**set new size**
+**Set new size**
 
 $img->setSize($size);
 
@@ -71,14 +71,14 @@ $img->setSize($size);
 
 
 ***
-**set new responsive state**
+**Set new responsive state**
 
 $img->setResponsive($responsive );
 
   $responsive - **true/false** print or not image width/height attributes;
 
 ***
-**set new arguments**
+**Set new arguments**
 
 $img->setArguments($arguments);
 
