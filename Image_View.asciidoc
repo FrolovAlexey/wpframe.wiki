@@ -105,4 +105,3 @@ $img->setArguments($arguments);
       }
   }
   add_filter('acf/format_value/type=image', 'acf_load_image_value',99,3);
-***
