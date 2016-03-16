@@ -94,22 +94,14 @@ $img->setArguments($arguments);
 **ACF plugin integrated** for image field type
 
   function acf_load_image_value( $value,$id,$args ) {
-
       if (class_exists('Image_View') && $args['return_format'] != 'url' ) {
-
           $size = !empty($args['preview_size']) ? $args['preview_size'] : 'full';
           return new Image_View($value,array(),false,$size);
-
       } elseif(class_exists('Image_View')){
-
           $id_img = get_attachment_id_by_src($value);
           return new Image_View($id_img,array(),false,$size);
-
       }  else{
-
           return $value;
-
       }
-
   }
   add_filter('acf/format_value/type=image', 'acf_load_image_value',99,3);
