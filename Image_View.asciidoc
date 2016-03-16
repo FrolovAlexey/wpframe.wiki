@@ -94,9 +94,7 @@ $img->setArguments($arguments);
 **ACF plugin integrated** for image field type
 
   function acf_load_image_value( $value,$id,$args ) {
-//
       $size = !empty($args['preview_size']) ? $args['preview_size'] : 'full';
-//
       if (class_exists('Image_View') && $args['return_format'] != 'url' ) {
           return new Image_View($value,array(),false,$size);
       } elseif(class_exists('Image_View')){
