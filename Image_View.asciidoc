@@ -25,7 +25,7 @@ echo $img->get_image_html($size, $args, $response);
 ***
 **Print picture**
 
-echo $img->get_image_html($size, $args, $response);
+echo $img->get_picture_html($size);
 
   $size       = **array** picture responsive sizes 
     def:  array(
